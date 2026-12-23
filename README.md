@@ -2,6 +2,10 @@
 
 Проект повторяет последовательность из лекционного задания: целевая база → импорт SQL → проверка таблиц → подключение CMS. Он запускает изолированную тестовую среду Docker Compose с MariaDB, WordPress и phpMyAdmin.
 
+## Отчёт
+
+Подробное описание этапов работы: [docs/REPORT.md](docs/REPORT.md).
+
 ## Требования
 - Docker Engine и Docker Compose plugin;
 - собственный резервный SQL-дамп WordPress;
