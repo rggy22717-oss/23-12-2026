@@ -1,0 +1,7 @@
+.env
+backups/*
+!backups/.gitkeep
+*.sql
+*.sql.gz
+*.zip
+.DS_Store
