@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лаборатория восстановления WordPress</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><p class="eyebrow">Практическая работа · CMS / WordPress</p><h1>Восстановление базы данных из резервной копии</h1><p>Учебная лаборатория для безопасного восстановления SQL-дампа в отдельную тестовую базу.</p><a class="button" href="README.md">Открыть инструкцию</a></header>
+<main><section class="notice"><strong>Важно:</strong> для восстановления реального сайта нужен собственный SQL-дамп. Не загружайте его в GitHub и не используйте рабочую базу.</section>
+<section><h2>Три этапа работы</h2><div class="grid">
+<article><span>01</span><h3>Подготовка целевой базы</h3><p>Запуск изолированной MariaDB, кодировка utf8mb4, проверка параметров подключения.</p><a href="docker-compose.yml">Конфигурация среды →</a></article>
+<article><span>02</span><h3>Импорт SQL-дампа</h3><p>Предварительная проверка файла и импорт в отдельную базу без переключения USE.</p><a href="scripts/restore.sh">Скрипт восстановления →</a></article>
+<article><span>03</span><h3>Проверка CMS и таблиц</h3><p>Контроль таблиц posts, options, users, префикса, кириллицы и доступности WordPress.</p><a href="scripts/verify-db.sh">Скрипт проверки →</a></article>
+</div></section>
+<section><h2>Быстрый запуск</h2><ol><li>Скопируйте <code>.env.example</code> в <code>.env</code> и задайте собственные пароли.</li><li>Выполните <code>docker compose up -d</code>.</li><li>Положите резервную копию в папку <code>backups/</code> (она исключена из Git).</li><li>Запустите <code>bash scripts/restore.sh backups/имя-файла.sql</code>.</li><li>Запустите <code>bash scripts/verify-db.sh</code> и откройте WordPress.</li></ol></section>
+<section><h2>Материалы</h2><ul><li><a href="README.md">Подробное руководство и устранение неполадок</a></li><li><a href="docs/restore-checklist.md">Контрольный список восстановления</a></li><li><a href="docs/homework-phpmyadmin.md">Инструкция через phpMyAdmin</a></li><li><a href="config/wp-config.sample.php">Пример конфигурации WordPress</a></li></ul></section></main>
+<footer>Учебный стенд. Все операции выполняются только с тестовой копией.</footer></body></html>
